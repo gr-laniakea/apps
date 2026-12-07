@@ -1,7 +1,8 @@
 import { Images } from "@/_images"
-import { ipSyncthingWebUi } from "@/_ips"
+import { ipSyncthingWebUi, ssdNodePublicIp } from "@/_ips"
 import { getAppMeta } from "@/_meta/app-meta"
 import namespaces from "@/_namespaces/namespaces"
+import { scheduleOnSsd } from "@/_ssd-node"
 import { userSyncthing } from "@/_users"
 import { scTopolvm } from "@/externals"
 import { getBackupMode, W } from "@/root"
@@ -19,6 +20,7 @@ export default W.File("syncthing.yaml", {
         const deploy = new Deployment("syncthing", {
             $replicas: 1,
             $template: {
+                $$manifest: scheduleOnSsd,
                 *containers$(POD) {
                     yield POD.Container("syncthing", {
                         $image: Images.syncthing,
@@ -29,6 +31,12 @@ export default W.File("syncthing.yaml", {
                                 protocol: "TCP",
                                 hostIp: ipSyncthingWebUi,
                                 hostPort: 22000
+                            },
+                            "io-tcp-alt": {
+                                port: 22000,
+                                protocol: "TCP",
+                                hostIp: ssdNodePublicIp,
+                                hostPort: 4500
                             },
                             "io-udp": {
                                 port: 21027,
