@@ -32,9 +32,9 @@ export default W.File("syncthing.yaml", {
                                 hostIp: ipSyncthingWebUi,
                                 hostPort: 22000
                             },
-                            "io-tcp-alt": {
+                            "io-udp-alt": {
                                 port: 22000,
-                                protocol: "TCP",
+                                protocol: "UDP",
                                 hostIp: ssdNodePublicIp,
                                 hostPort: 4500
                             },
